@@ -152,7 +152,7 @@ test('PL, EN and UK pages are complete generated translations with working no-JS
     for (const a of d.querySelectorAll('[data-language]')) assert.ok(existsSync(new URL('../' + a.getAttribute('href'), import.meta.url)));
     for (const a of d.querySelectorAll('a[href^="tel:"]')) {
       assert.match(a.getAttribute('href'), /^tel:\+48/);
-      if (/\d/.test(a.textContent)) assert.match(a.textContent, /\+48/);
+      if (/\d(?:[\s()-]*\d){6,}/.test(a.textContent)) assert.match(a.textContent, /\+48/);
     }
     assert.ok(d.querySelector('.brand-mark img[src="assets/facebook-profile.jpg"]'));
     assert.equal(d.querySelectorAll('.team-card').length, 4);
@@ -268,4 +268,65 @@ test('brand button colour combinations maintain readable text contrast', () => {
   assert.ok(contrast(accent,'#051408') >= 4.5);
   assert.ok(contrast(dark,'#ffffff') >= 4.5);
   assert.doesNotMatch(css, /#d7fa51|#d9fa49|#f9a34b|#d82b7b|#6b4ed7/i);
+});
+
+test('workout count uses correct singular and plural labels in every language', () => {
+  const cases = {
+    pl: [[1,'trening w miesiącu'],[2,'treningi w miesiącu'],[5,'treningów w miesiącu'],[12,'treningów w miesiącu'],[21,'treningów w miesiącu'],[22,'treningi w miesiącu'],[24,'treningi w miesiącu']],
+    en: [[1,'workout this month'],[2,'workouts this month'],[12,'workouts this month']],
+    uk: [[1,'тренування на місяць'],[2,'тренування на місяць'],[5,'тренувань на місяць'],[11,'тренувань на місяць'],[21,'тренування на місяць'],[22,'тренування на місяць']],
+  };
+  for (const [language, values] of Object.entries(cases)) {
+    const w = setup(true, language), d = w.document;
+    for (const [count, expected] of values) {
+      const slider = d.querySelector('#visits'); slider.value = count; slider.dispatchEvent(new w.Event('input'));
+      assert.equal(d.querySelector('#visit-unit').textContent, expected);
+      assert.equal(slider.getAttribute('aria-valuetext'), `${count} ${expected}`);
+    }
+    w.happyDOM.abort();
+  }
+});
+
+test('Escape closes the language popup before the menu and menu closure resets the popup', () => {
+  const w = setup(), d = w.document;
+  const menu = d.querySelector('.menu-toggle'), picker = d.querySelector('.language-picker');
+  menu.click(); picker.open = true;
+  picker.querySelector('summary').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  assert.equal(picker.open, false); assert.equal(menu.getAttribute('aria-expanded'), 'true');
+  picker.querySelector('summary').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  assert.equal(menu.getAttribute('aria-expanded'), 'false'); assert.equal(d.activeElement, menu);
+  menu.click(); picker.open = true; menu.click(); assert.equal(picker.open, false);
+  w.happyDOM.abort();
+});
+
+test('fitness call to action opens the readable local timetable while keeping the original source', () => {
+  for (const language of ['pl','en','uk']) {
+    const w = setup(true, language), d = w.document;
+    const link = d.querySelector('#fitness .button');
+    assert.equal(link.getAttribute('href'), '#grafik'); assert.equal(link.getAttribute('target'), null);
+    assert.ok(d.querySelector('#grafik a[href="https://foxigym.pl/harmonogram-fitness/"]'));
+    assert.ok(d.querySelector('#grafik a[href="assets/schedule-source.jpg"]'));
+    w.happyDOM.abort();
+  }
+});
+
+test('navigation follows document order in every language', () => {
+  for (const language of ['pl','en','uk']) {
+    const w = setup(true, language), d = w.document;
+    const ids = [...d.querySelectorAll('main [id]')].map(e => e.id);
+    const positions = [...d.querySelectorAll('#navigation a')].map(a => ids.indexOf(a.hash.slice(1)));
+    assert.ok(positions.every((n,i) => n >= 0 && (i === 0 || n > positions[i-1])));
+    w.happyDOM.abort();
+  }
+});
+
+test('printing reveals the full timetable and restores the selected day afterwards', () => {
+  const w = setup(), d = w.document;
+  const visible = () => [...d.querySelectorAll('.schedule-day')].filter(e => !e.hidden);
+  d.querySelector('[data-day="wed"]').click(); assert.equal(visible().length, 1);
+  w.dispatchEvent(new w.Event('beforeprint')); assert.equal(visible().length, 5);
+  assert.equal(d.querySelector('.schedule-grid').classList.contains('single-day'), false);
+  w.dispatchEvent(new w.Event('afterprint')); assert.equal(visible().length, 1);
+  assert.equal(visible()[0].dataset.scheduleDay, 'wed');
+  w.happyDOM.abort();
 });

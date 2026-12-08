@@ -1,5 +1,15 @@
 # FoxiGym
 
+## Audyt elementów — 9.12.2026, część wizualna otwarta
+
+Sprawdzono źródła i interakcje wszystkich 10 sekcji, nagłówka i stopki w PL/EN/UK: każda wersja zawiera 32 nagłówki, 17 obrazów, 54 odnośniki i 14 przycisków. Brak pustych odnośników, brakujących atrybutów alt i zerwanych powiązań aria-controls. Menu pozostaje w kolejności dokumentu. Pięć oficjalnych stron informacyjnych zwróciło HTTP 200; odnośnik dokumentów ustawiono na ostateczną ścieżkę `/o-nas/dokumenty/`.
+
+Poprawiono odmianę licznika treningów, zagnieżdżoną obsługę Escape i reset wyboru języka przy zamykaniu menu, przejście z sekcji fitness do lokalnego grafiku, pełny grafik podczas drukowania i przywracanie filtra po wydruku. Ujednolicono czasowniki zapytań o karnety, minimalną wysokość tych przycisków, dolne odstępy kart oferty, miejsca na nazwę i rolę w sąsiadujących kartach kadry. Jednokolumnowy widok nie rezerwuje pustych wierszy. Zmieniono mylące „Bez filtrów” w galerii oraz dodano odstępy przy br, aby kopiowane nagłówki nie sklejały słów. Ceny, zajęcia, godziny rozpiski i dane kadry nie były zmieniane.
+
+Wielkość głównego telefonu skaluje się zamiast pozostawać stale na 46 px, również z fontem Manrope w UK. Odczyt tabel hmtx/cmap fontu dał około 347,6 px szerokości napisu przy 46 px i 208,9 px przy 28 px (bez kerningu, z uwzględnieniem letter-spacing). Przy szerokości okna 601 px reguły CSS dają kolumnę około 246 px. To dowód ryzyka niepotrzebnego łamania numeru, nie wynik pomiaru przeglądarkowego.
+
+22 testy przechodzą. Wyniki przeglądu element po elemencie zapisano w istniejącym `raport.html#audyt`. Przeglądarka i natywny host są niedostępne; nie obejrzano rzeczywistych renderów ani nie zmierzono prostokątów elementów w przeglądarce. Wizualne potwierdzenie wyrównania, zawinięć, kadrowania logo i sąsiedztwa elementów przy szerokościach 320/375/768/1024/1440 px pozostaje wymagane. Nie przedstawiać tego etapu jako zakończonego pełnego audytu wizualnego.
+
 ## Aktualny kierunek wizualny — logo Facebooka
 
 Paleta: zieleń `#31b546`, biel i czarne/neutralne tła. Wycofano limonkę, oliwkowe panele, kolorowe tła platform i dekoracyjną pochyloną etykietę godzin. CSS uporządkowano jako jeden arkusz bez kolejnych warstw poprawek.

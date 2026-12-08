@@ -106,6 +106,7 @@ p { margin-bottom: 20px; }
 .quick-info a:not(.phone) { text-decoration: underline; text-underline-offset: 4px; }
 
 .section-head { display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; gap: 75px; margin-bottom: 40px; }
+:where(.section-head,.training-grid,.prices,.gallery,.access-layout,.split,.faq-layout,.schedule-grid,.team-grid,.calculator)>* { min-width: 0; }
 .section-head>p, .section-head>div>p:not(.eyebrow) { margin-bottom: 4px; color: var(--muted); font-size: 16px; line-height: 1.85; }
 .training-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; }
 .training-card { position: relative; display: flex; flex-direction: column; align-items: start; min-height: 420px; padding: 32px 27px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); overflow: hidden; }
@@ -115,7 +116,7 @@ p { margin-bottom: 20px; }
 .photo-card { padding: 0; isolation: isolate; }
 .photo-card>img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: saturate(.6); }
 .photo-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg,#080e0af5 5%,#080e0a88 65%,transparent); z-index: -1; }
-.photo-card>div { padding: 28px; margin-top: auto; }
+.photo-card>div { padding: 32px 27px; margin-top: auto; }
 .photo-card p { color: #c6d0c9; }
 .photo-card h3 { font-size: 38px; }
 .fitness-card svg { width: 90px; height: 65px; margin-bottom: 30px; fill: none; stroke: var(--accent); stroke-width: 2; }
@@ -132,6 +133,7 @@ p { margin-bottom: 20px; }
 .calculator-controls, .calculator-result { padding: 30px; }
 .calculator-controls>label:first-child { display: block; font-size: 16px; font-weight: 700; }
 .calculator output { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; margin-inline: 3px; padding: 1px 8px; border-radius: 3px; background: #e4f1e7; color: var(--accent-dark); font-size: 24px; }
+.calculator output, #best-total, .price, .schedule-day time, .main-phone { font-variant-numeric: tabular-nums; }
 input[type=range] { display: block; width: 100%; min-height: 24px; margin: 30px 0 8px; accent-color: var(--accent-dark); cursor: pointer; }
 .range-labels { display: flex; justify-content: space-between; color: #5e6b62; font-size: 14px; }
 .checkbox { display: flex; align-items: flex-start; gap: 10px; margin-top: 25px; color: #56615a; font-size: 14px; }
@@ -149,12 +151,12 @@ input[type=range] { display: block; width: 100%; min-height: 24px; margin: 30px 
 .prices article.is-recommended::before { content: var(--recommendation,'TWÓJ NAJNIŻSZY KOSZT'); position: absolute; top: -12px; left: 24px; padding: 4px 10px; border-radius: 3px; background: var(--accent-dark); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .7px; }
 .prices .eyebrow { font-size: 11px; }
 .prices h3 { margin-bottom: 25px; font-size: 31px; }
-.price { font: 700 57px/1 var(--heading); letter-spacing: -1px; white-space: nowrap; }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font: 700 57px/1 var(--heading); letter-spacing: -1px; }
 .price span { font: 500 14px/1.6 var(--body); color: #59675e; letter-spacing: 0; }
 .prices ul { padding: 0; margin: 27px 0 30px; list-style: none; color: #56615a; font-size: 14px; }
 .prices li { padding: 9px 0; border-bottom: 1px solid #e0e7e2; }
 .prices li::before { content: '✓'; margin-right: 8px; color: var(--accent-dark); font-weight: 800; }
-.prices .button { margin-top: auto; padding-inline: 12px; }
+.prices .button { min-height: 64px; margin-top: auto; padding: 10px 12px; }
 .gallery { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
 .gallery-item { position: relative; border-radius: 4px; overflow: hidden; }
 .gallery-item img { width: 100%; height: 370px; object-fit: cover; filter: saturate(.7); transition: filter .3s; }
@@ -210,13 +212,13 @@ input[type=range] { display: block; width: 100%; min-height: 24px; margin: 30px 
 .schedule-day li span { font-size: 14px; font-weight: 700; }
 .schedule-note { margin-top: 24px; }
 .team-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
-.team-card { border: 1px solid var(--line); border-radius: 4px; background: var(--panel); overflow: hidden; }
-.team-card>img { width: 100%; height: 240px; object-fit: cover; object-position: center 25%; }
-.team-card>div:not(.team-initials) { padding: 25px 21px; }
-.team-card h3 { margin-bottom: 16px; font-size: 27px; overflow-wrap: anywhere; }
+.team-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); overflow: hidden; }
+.team-card>img { width: 100%; height: 240px; flex-shrink: 0; object-fit: cover; object-position: center 25%; }
+.team-card>div:not(.team-initials) { flex: 1; padding: 25px 21px; }
+.team-card h3 { min-height: 2.36em; margin-bottom: 16px; font-size: 27px; line-height: 1.18; overflow-wrap: break-word; }
 .team-card p { margin-bottom: 0; color: var(--muted); font-size: 14px; }
-.team-card .team-role { margin-bottom: 18px; color: #64cb76; font-size: 14px; }
-.team-initials { display: grid; place-items: center; height: 240px; background: #1a251e; color: #86ae90; font: 700 70px/1 var(--heading); }
+.team-card .team-role { min-height: 5.1em; margin-bottom: 18px; color: #64cb76; font-size: 14px; }
+.team-initials { display: grid; place-items: center; height: 240px; flex-shrink: 0; background: #1a251e; color: #86ae90; font: 700 70px/1 var(--heading); }
 .team-grid+.fine { margin-top: 22px; }
 .faq-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; }
 .faq-layout h2 { margin-bottom: 30px; }
@@ -233,8 +235,10 @@ input[type=range] { display: block; width: 100%; min-height: 24px; margin: 30px 
 .contact h2 { font-size: clamp(52px,5vw,72px); }
 address { color: var(--muted); font-size: 14px; font-style: normal; line-height: 1.9; }
 .contact-details { padding-top: 15px; }
+#copy-status:empty { display: none; }
+#copy-status:not(:empty) { margin: 12px 0 0; }
 .contact-details>a { display: block; width: fit-content; margin-bottom: 7px; font-size: 21px; }
-.contact-details .main-phone { margin-bottom: 12px; color: var(--accent); font: 700 46px/1.2 var(--heading); letter-spacing: -.5px; }
+.contact-details .main-phone { max-width: 100%; margin-bottom: 12px; color: var(--accent); font: 700 clamp(28px,3.8vw,46px)/1.2 var(--heading); letter-spacing: -.5px; }
 .reception { display: flex; flex-direction: column; gap: 5px; margin: 25px 0; color: var(--muted); font-size: 14px; }
 .reception strong { color: var(--text); }
 .reception small { margin-top: 8px; font-size: 14px; }
@@ -263,7 +267,7 @@ html[lang=uk] h1 { font-size: clamp(54px,6vw,86px); line-height: 1.08; letter-sp
 html[lang=uk] h2 { font-size: clamp(34px,3.7vw,49px); line-height: 1.18; }
 html[lang=uk] h3 { font-size: 25px; line-height: 1.28; }
 html[lang=uk] .schedule-day h3 { font-size: 18px; }
-html[lang=uk] .team-card h3 { font-size: 22px; }
+html[lang=uk] .team-card h3 { font-size: 22px; line-height: 1.18; }
 html[lang=uk] .price { font-size: 46px; }
 
 @media (max-width:1100px) {
@@ -378,10 +382,10 @@ html[lang=uk] .price { font-size: 46px; }
   .team-initials { height: 140px; }
   .team-card>div:not(.team-initials) { padding: 26px; }
   .team-card h3 { font-size: 30px; }
+  .team-card h3, .team-card .team-role { min-height: 0; }
   .team-card p { font-size: 16px; }
   .contact h2 { font-size: 55px; }
   .contact-details { padding-top: 0; }
-  .contact-details .main-phone { font-size: 46px; }
   .mobile-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 25; display: grid; grid-template-columns: repeat(3,1fr); padding-bottom: env(safe-area-inset-bottom); background: #101813; color: #f0f5f1; border-top: 1px solid #3d5c46; }
   .mobile-bar a { padding: 15px 6px; text-align: center; font-size: 14px; font-weight: 700; }
   .mobile-bar a+a { border-left: 1px solid #2c3a30; }

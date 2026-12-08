@@ -11,19 +11,30 @@ document.addEventListener('click', event => {
   if (languagePicker && !languagePicker.contains(event.target)) languagePicker.open = false;
 });
 languagePicker?.addEventListener('keydown', event => {
-  if (event.key === 'Escape') { languagePicker.open = false; languagePicker.querySelector('summary').focus(); }
+  if (event.key === 'Escape' && languagePicker.open) {
+    event.stopPropagation();
+    event.preventDefault();
+    languagePicker.open = false;
+    languagePicker.querySelector('summary').focus();
+  }
 });
 
 const scheduleToolbar = document.querySelector('.schedule-toolbar');
 if (scheduleToolbar) {
   scheduleToolbar.hidden = false;
-  scheduleToolbar.querySelectorAll('[data-day]').forEach(button => button.addEventListener('click', () => {
+  const selectDay = button => {
     const day = button.dataset.day;
     scheduleToolbar.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     document.querySelectorAll('[data-schedule-day]').forEach(group => { group.hidden = day !== 'all' && group.dataset.scheduleDay !== day; });
     document.querySelector('.schedule-grid').classList.toggle('single-day', day !== 'all');
     document.querySelector('#schedule-status').textContent = button.textContent;
-  }));
+  };
+  scheduleToolbar.querySelectorAll('[data-day]').forEach(button => button.addEventListener('click', () => selectDay(button)));
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('[data-schedule-day]').forEach(group => { group.hidden = false; });
+    document.querySelector('.schedule-grid').classList.remove('single-day');
+  });
+  window.addEventListener('afterprint', () => selectDay(scheduleToolbar.querySelector('[aria-pressed="true"]')));
 }
 
 const menu = document.querySelector('.menu-toggle');
@@ -31,9 +42,14 @@ const navigation = document.querySelector('#navigation');
 const header = document.querySelector('.site-header');
 menu.hidden = false;
 header.classList.add('has-menu');
-function closeMenu() { menu.setAttribute('aria-expanded', 'false'); navigation.classList.remove('is-open'); }
+function closeMenu() {
+  menu.setAttribute('aria-expanded', 'false');
+  navigation.classList.remove('is-open');
+  if (languagePicker) languagePicker.open = false;
+}
 menu.addEventListener('click', () => {
   const open = menu.getAttribute('aria-expanded') !== 'true';
+  if (!open) { closeMenu(); return; }
   menu.setAttribute('aria-expanded', String(open)); navigation.classList.toggle('is-open', open);
 });
 navigation.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
@@ -46,6 +62,8 @@ const membership = document.querySelector('#new-member');
 function updateCalculator() {
   const count = Number(visits.value), result = comparePlans(count, membership.checked);
   document.querySelector('#visit-count').value = count;
+  document.querySelector('#visit-unit').textContent = text.visitsUnit(count);
+  visits.setAttribute('aria-valuetext', `${count} ${text.visitsUnit(count)}`);
   document.querySelector('#best-plan').textContent = text.plans[result.id];
   document.querySelector('#best-total').textContent = money(result.total);
   document.querySelector('#per-visit').textContent = text.perVisit(money(result.perVisit), count);
