@@ -1,0 +1,84 @@
+import { comparePlans } from './pricing.mjs';
+
+const menu = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#navigation');
+const header = document.querySelector('.site-header');
+menu.hidden = false;
+header.classList.add('has-menu');
+function closeMenu() { menu.setAttribute('aria-expanded', 'false'); navigation.classList.remove('is-open'); }
+menu.addEventListener('click', () => {
+  const open = menu.getAttribute('aria-expanded') !== 'true';
+  menu.setAttribute('aria-expanded', String(open)); navigation.classList.toggle('is-open', open);
+});
+navigation.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
+header.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { closeMenu(); menu.focus(); } });
+window.matchMedia('(min-width: 851px)').addEventListener('change', closeMenu);
+
+const money = amount => `${new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(amount)} zł`;
+const visits = document.querySelector('#visits');
+const membership = document.querySelector('#new-member');
+function updateCalculator() {
+  const count = Number(visits.value), result = comparePlans(count, membership.checked);
+  document.querySelector('#visit-count').value = count;
+  document.querySelector('#best-plan').textContent = result.name;
+  document.querySelector('#best-total').textContent = money(result.total);
+  document.querySelector('#per-visit').textContent = `${money(result.perVisit)} / trening przy ${count} ${count === 1 ? 'wizycie' : 'wizytach'}`;
+  document.querySelectorAll('[data-plan]').forEach(card => card.classList.toggle('is-recommended', card.dataset.plan === result.id));
+}
+document.querySelector('.calculator').hidden = false;
+visits.addEventListener('input', updateCalculator); membership.addEventListener('change', updateCalculator); updateCalculator();
+
+const steps = [...document.querySelectorAll('.access-step')];
+const previous = document.querySelector('#previous-step'), next = document.querySelector('#next-step'), showAll = document.querySelector('#show-all-steps');
+let currentStep = 0, expanded = false;
+function updateSteps() {
+  steps.forEach((step, index) => { step.hidden = !expanded && index !== currentStep; });
+  previous.disabled = expanded || currentStep === 0; next.disabled = expanded || currentStep === steps.length - 1;
+  document.querySelector('#step-progress').textContent = expanded ? 'Cała instrukcja wejścia i wyjścia' : `Krok ${currentStep + 1} z ${steps.length}: ${steps[currentStep].querySelector('h3').textContent}`;
+  showAll.textContent = expanded ? 'Wróć do instrukcji krok po kroku' : 'Pokaż całą instrukcję';
+}
+const stepControls = document.querySelector('.step-controls');
+document.querySelector('.access-steps').prepend(stepControls);
+stepControls.hidden = false;
+previous.addEventListener('click', () => { currentStep = Math.max(0, currentStep - 1); updateSteps(); });
+next.addEventListener('click', () => { currentStep = Math.min(steps.length - 1, currentStep + 1); updateSteps(); });
+showAll.addEventListener('click', () => { expanded = !expanded; updateSteps(); }); updateSteps();
+window.addEventListener('beforeprint', () => { steps.forEach(step => { step.hidden = false; }); });
+window.addEventListener('afterprint', updateSteps);
+
+const gallery = [...document.querySelectorAll('[data-gallery]')], dialog = document.querySelector('#gallery-dialog');
+let imageIndex = 0, opener = null;
+function renderImage() {
+  const item = gallery[imageIndex];
+  document.querySelector('#gallery-photo').src = item.getAttribute('href');
+  document.querySelector('#gallery-photo').alt = item.dataset.gallery;
+  document.querySelector('#gallery-caption').textContent = item.dataset.gallery;
+  document.querySelector('#gallery-counter').textContent = `${imageIndex + 1} / ${gallery.length}`;
+}
+function changeImage(direction) { imageIndex = (imageIndex + direction + gallery.length) % gallery.length; renderImage(); }
+if (typeof dialog.showModal === 'function') {
+  gallery.forEach((item, index) => item.addEventListener('click', event => { event.preventDefault(); opener = item; imageIndex = index; renderImage(); dialog.showModal(); document.body.classList.add('modal-open'); }));
+  document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+  document.querySelector('#gallery-previous').addEventListener('click', () => changeImage(-1));
+  document.querySelector('#gallery-next').addEventListener('click', () => changeImage(1));
+  dialog.addEventListener('keydown', event => { if (event.key === 'ArrowLeft') { event.preventDefault(); changeImage(-1); } if (event.key === 'ArrowRight') { event.preventDefault(); changeImage(1); } });
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { document.body.classList.remove('modal-open'); opener?.focus(); });
+}
+
+const copy = document.querySelector('#copy-address');
+if (navigator.clipboard && window.isSecureContext) {
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('FoxiGym, ul. Starowiejska 2n, 34-730 Mszana Dolna, Galeria Echo Centrum'); document.querySelector('#copy-status').textContent = 'Adres skopiowany. Możesz wkleić go do nawigacji.'; }
+    catch { document.querySelector('#copy-status').textContent = 'Nie udało się skopiować. Adres: Starowiejska 2n, 34-730 Mszana Dolna.'; }
+  });
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) navigation.querySelectorAll('a').forEach(link => {
+      if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-15% 0px -55% 0px', threshold: 0 });
+  navigation.querySelectorAll('a').forEach(link => { const target = document.querySelector(link.hash); if (target) observer.observe(target); });
+}

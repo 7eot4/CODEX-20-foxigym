@@ -18,11 +18,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Verify interactions and calculator
+        run: |
+          npm ci --ignore-scripts
+          npm test
       - uses: actions/configure-pages@v5
       - name: Prepare public files
         run: |
           mkdir _site
-          cp index.html style.css _site/
+          cp index.html raport.html style.css fonts.css app.js pricing.mjs _site/
           cp -r assets _site/
       - uses: actions/upload-pages-artifact@v3
         with:
