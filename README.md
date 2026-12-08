@@ -1,5 +1,13 @@
 # FoxiGym
 
+## Aktualny kierunek wizualny — logo Facebooka
+
+Paleta: zieleń `#31b546`, biel i czarne/neutralne tła. Wycofano limonkę, oliwkowe panele, kolorowe tła platform i dekoracyjną pochyloną etykietę godzin. CSS uporządkowano jako jeden arkusz bez kolejnych warstw poprawek.
+
+W nawigacji i stopce użyto faktycznego logo z Facebooka (`assets/facebook-profile.jpg`), prezentowanego przez `object-fit` bez modyfikacji pliku graficznego. Zachowano proporcje znaku. FB i IG są wyłącznie monochromatycznymi ikonami w nagłówku i stopce: bez kafelków, nazw profilu i obramowanych przycisków. Każda ikona ma niewidoczną nazwę dla czytników ekranu oraz obszar aktywny około 44 px. Usunięto powtarzającą się sekcję „Na bieżąco” oraz społecznościowe odnośniki z kontaktu. Grafik, kadra, cennik, instrukcja i źródła godzin pozostały dostępne. Wersje PL/EN/UK generowane wspólnie.
+
+Poniższe opisy wcześniejszych kart społecznościowych i palety dokumentują historię zmian, nie aktualny wygląd. Aktualnie 17 testów obejmuje również lokalizację i postać ikon oraz kontrast dwóch kombinacji tekstu przycisków. Testy nie zastępują pełnego audytu dostępności ani wizualnego odbioru w przeglądarce, która pozostaje niedostępna w tej sesji.
+
 Odnośniki społecznościowe mają zwarty, spójny układ: lokalne ikony SVG, nazwa platformy i nazwa profilu. Duże karty Facebooka i Instagrama zastąpiono tymi odnośnikami w sekcji aktualności oraz kontakcie. Otwierają właściwy profil w nowej karcie, bez ładowania skryptów platform. Zmiana obejmuje PL/EN/UK.
 
 ## Analiza Instagram — 8.12.2026

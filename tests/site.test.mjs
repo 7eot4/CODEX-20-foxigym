@@ -154,7 +154,7 @@ test('PL, EN and UK pages are complete generated translations with working no-JS
       assert.match(a.getAttribute('href'), /^tel:\+48/);
       if (/\d/.test(a.textContent)) assert.match(a.textContent, /\+48/);
     }
-    assert.ok(d.querySelector('img[src="assets/foxigym-original.png"]'));
+    assert.ok(d.querySelector('.brand-mark img[src="assets/facebook-profile.jpg"]'));
     assert.equal(d.querySelectorAll('.team-card').length, 4);
     const ids = [...d.querySelectorAll('[id]')].map(e => e.id); assert.equal(new Set(ids).size, ids.length);
     for (const a of d.querySelectorAll('a[href^="#"]')) assert.ok(d.getElementById(a.hash.slice(1)), a.href);
@@ -226,10 +226,46 @@ test('social profiles stay direct links and conflicting hours do not become 24-h
     assert.equal(d.querySelector('#godziny-zrodla').open, true);
     assert.match(d.querySelector('#godziny-zrodla').textContent, /6:00–23:00/);
     for (const profile of ['https://www.instagram.com/foxigym/', 'https://www.facebook.com/Foxigym/']) {
-      assert.ok([...d.querySelectorAll('#aktualnosci a')].some(a => a.href === profile));
+      assert.ok([...d.querySelectorAll('.site-header .social-icon')].some(a => a.href === profile));
     }
     assert.equal(d.querySelectorAll('iframe').length, 0);
     assert.equal(d.querySelectorAll('script[src^="https:"]').length, 0);
     w.happyDOM.abort();
   }
+});
+
+test('social media are icon-only in the navigation and footer, without social cards', () => {
+  for (const file of ['index.html', 'en.html', 'uk.html']) {
+    const w = new Window(); w.document.write(readFileSync(new URL('../' + file, import.meta.url), 'utf8'));
+    const d = w.document;
+    assert.equal(d.querySelectorAll('.social-icon').length, 4);
+    for (const place of ['.site-header', 'footer']) {
+      const icons = [...d.querySelectorAll(`${place} .social-icon`)];
+      assert.equal(icons.length, 2);
+      for (const a of icons) {
+        assert.equal(a.target, '_blank'); assert.match(a.rel, /noopener/);
+        assert.ok(a.querySelector('img[alt=""]'));
+        assert.ok(a.querySelector('.sr-only').textContent.trim());
+        assert.equal(a.querySelectorAll('strong,small').length, 0);
+        assert.ok([...a.querySelectorAll('span')].every(span => span.classList.contains('sr-only')));
+      }
+    }
+    assert.equal(d.querySelectorAll('.social-links,.social-link,.facebook-card,.instagram-card,.club-updates').length, 0);
+    assert.ok(d.querySelector('#grafik')); assert.ok(d.querySelector('#kadra')); assert.ok(d.querySelector('#wejscie'));
+    w.happyDOM.abort();
+  }
+});
+
+test('brand button colour combinations maintain readable text contrast', () => {
+  const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
+  const accent = css.match(/--accent:\s*(#[a-f0-9]{6})/i)[1];
+  const dark = css.match(/--accent-dark:\s*(#[a-f0-9]{6})/i)[1];
+  const luminance = hex => {
+    const rgb = hex.replace('#','').match(/../g).map(x => parseInt(x,16)/255).map(x => x <= .04045 ? x/12.92 : ((x+.055)/1.055)**2.4);
+    return rgb[0]*.2126 + rgb[1]*.7152 + rgb[2]*.0722;
+  };
+  const contrast = (a,b) => (Math.max(luminance(a),luminance(b))+.05)/(Math.min(luminance(a),luminance(b))+.05);
+  assert.ok(contrast(accent,'#051408') >= 4.5);
+  assert.ok(contrast(dark,'#ffffff') >= 4.5);
+  assert.doesNotMatch(css, /#d7fa51|#d9fa49|#f9a34b|#d82b7b|#6b4ed7/i);
 });
