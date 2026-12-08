@@ -1,5 +1,7 @@
 # FoxiGym
 
+Odnośniki społecznościowe mają zwarty, spójny układ: lokalne ikony SVG, nazwa platformy i nazwa profilu. Duże karty Facebooka i Instagrama zastąpiono tymi odnośnikami w sekcji aktualności oraz kontakcie. Otwierają właściwy profil w nowej karcie, bez ładowania skryptów platform. Zmiana obejmuje PL/EN/UK.
+
 ## Analiza Instagram — 8.12.2026
 
 Odczytano publiczne metadane https://www.instagram.com/foxigym/ : nazwa „FOXI GYM | Siłownia & Fitness | Mszana Dolna”, opis treningu dla początkujących i zaawansowanych, treningów personalnych i fitness oraz godziny „5:00–24:00”. Nie ustalono daty zmiany opisu ani dni obowiązywania godzin; to deklaracja profilu odczytana w tej sesji, nie potwierdzenie bieżącej dostępności drzwi.
