@@ -134,7 +134,8 @@ test('both pages have unique IDs, valid local references and no corrupted Polish
     }
     w.happyDOM.abort();
   }
-  assert.match(html, /Dostęp na kartę 24\/7/); assert.match(report, /ELITE Fitness/);
+  assert.match(html, /Godziny klubu: 5:00–24:00/); assert.match(report, /ELITE Fitness/);
+  assert.doesNotMatch(html, /24\/7/);
 });
 
 test('PL, EN and UK pages are complete generated translations with working no-JS language links', () => {
@@ -214,4 +215,21 @@ test('language switch preserves the section and closes by Escape', () => {
   picker.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   assert.equal(picker.open, false); assert.equal(d.activeElement, picker.querySelector('summary'));
   w.happyDOM.abort();
+});
+
+test('social profiles stay direct links and conflicting hours do not become 24-hour promises', () => {
+  for (const file of ['index.html', 'en.html', 'uk.html']) {
+    const w = new Window(); w.document.write(readFileSync(new URL('../' + file, import.meta.url), 'utf8'));
+    const d = w.document;
+    assert.match(d.querySelector('.quick-info strong').textContent, /5:00–24:00/);
+    assert.doesNotMatch(d.body.textContent, /24\/7/);
+    assert.equal(d.querySelector('#godziny-zrodla').open, true);
+    assert.match(d.querySelector('#godziny-zrodla').textContent, /6:00–23:00/);
+    for (const profile of ['https://www.instagram.com/foxigym/', 'https://www.facebook.com/Foxigym/']) {
+      assert.ok([...d.querySelectorAll('#aktualnosci a')].some(a => a.href === profile));
+    }
+    assert.equal(d.querySelectorAll('iframe').length, 0);
+    assert.equal(d.querySelectorAll('script[src^="https:"]').length, 0);
+    w.happyDOM.abort();
+  }
 });

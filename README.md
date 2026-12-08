@@ -1,5 +1,15 @@
 # FoxiGym
 
+## Analiza Instagram — 8.12.2026
+
+Odczytano publiczne metadane https://www.instagram.com/foxigym/ : nazwa „FOXI GYM | Siłownia & Fitness | Mszana Dolna”, opis treningu dla początkujących i zaawansowanych, treningów personalnych i fitness oraz godziny „5:00–24:00”. Nie ustalono daty zmiany opisu ani dni obowiązywania godzin; to deklaracja profilu odczytana w tej sesji, nie potwierdzenie bieżącej dostępności drzwi.
+
+Ta deklaracja przeczy wcześniejszemu oznaczeniu 24/7. Zastąpiono je na stronie godzinami 5:00–24:00 z widocznym źródłem. Starsza strona klubu z 2024 r. nadal podaje 6:00–23:00. Obydwa źródła są wskazane w domyślnie rozwiniętym objaśnieniu, a klient jest proszony o potwierdzenie aktualnego dostępu i godzin recepcji. Historyczne informacje o 24/7 w poniższej dokumentacji i raporcie opisują poprzednią wersję, nie aktualną deklarację strony.
+
+Nie udało się odczytać konkretnych postów, rolek, podpisów ani ich dat; publiczna odpowiedź nie zawierała odnośników do pojedynczych publikacji. Nie kopiowano nieodczytanych zdjęć ani filmów. Nie użyto liczników obserwujących i postów. Wyszukanie konektorów zwróciło głównie obsługę własnych kont, reklam i publikowania, a nie odczyt publicznych postów wskazanego klubu; nie proponowano zbędnej instalacji. Dodano bezpośredni odnośnik do Instagrama oraz potwierdzony opis zakresu usług, w PL/EN/UK, bez automatycznych osadzeń i dodatkowych połączeń z Instagramem przy ładowaniu strony.
+
+Raport zawiera decyzje redakcyjne: co wykorzystano, co można wykorzystać dopiero po weryfikacji, co zostaje w social media i co odrzucono. Łącznie 15 testów, w tym kontrola źródeł godzin oraz braku nieuzasadnionej obietnicy 24/7 w treści strony.
+
 Responsywna, interaktywna wersja poglądowa strony klubu w Mszanie Dolnej. GitHub Pages, bez zmiany domeny i bez płatnych usług.
 
 ## Uzupełnienie z profilu Facebook — 8.12.2026
