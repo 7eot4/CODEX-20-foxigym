@@ -2,7 +2,15 @@
 
 Responsywna, interaktywna wersja poglądowa strony klubu w Mszanie Dolnej. GitHub Pages, bez zmiany domeny i bez płatnych usług.
 
-## Wersje językowe i nowa prezentacja informacji
+## Uzupełnienie z profilu Facebook — 8.12.2026
+
+Sprawdzono wskazany przez użytkownika https://www.facebook.com/Foxigym/ . W odpowiedzi HTTP dostępne są metadane: nazwa FoxiGym Fitness Club, Mszana Dolna, opis stref siłowej/cardio i zajęć fitness oraz zdjęcie profilowe. Zapisano tylko publiczny obraz logo jako `assets/facebook-profile.jpg`; krótkotrwały adres CDN nie jest używany na stronie. Nie publikujemy liczby obserwujących ani ocen jako aktualnych danych.
+
+Wpisy, filmy i daty postów nie były dostępne: narzędzie internetowe zwróciło blokadę, zwykły odczyt HTML zawierał jedynie metadane, a zagnieżdżone publiczne dane JSON nie udostępniały treści wpisów. Host przeglądarki i aplikacji natywnych jest niedostępny. W katalogu konektorów nie znaleziono odpowiedniego narzędzia do czytania publicznych wpisów tej strony; narzędzia reklamowe i skrzynki wiadomości nie są zamiennikiem. Nie korzystano z cudzych sesji ani nie obchodzono logowania.
+
+Dodano w PL/EN/UK sekcję `#aktualnosci` z oficjalną identyfikacją profilu oraz odnośnikami do Facebooka, grafiku, oryginalnego źródła, instrukcji karty i recepcji. Brak automatycznego pobierania postów jest jasno opisany. Nie utworzono fikcyjnej listy aktualności, nie zmieniono cennika, kadry, godzin ani rozpiski na podstawie nieodczytanych wpisów. Pełne uzupełnienie o informacje z konkretnych filmów i postów pozostaje niewykonane z powodu braku dostępu do ich treści.
+
+## Utrzymanie wersji językowych
 
 Polski: `index.html`, angielski: `en.html`, ukraiński: `uk.html` (UA w interfejsie, prawidłowy kod języka `uk`). Przełącznik ma lokalne flagi SVG i nazwy języków; działa również bez JavaScript. Z JavaScript zachowuje bieżącą sekcję. Nie zmienia języka automatycznie i nie zapisuje wyboru w cookie.
 
