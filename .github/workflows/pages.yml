@@ -25,12 +25,13 @@ jobs:
       - name: Verify interactions and calculator
         run: |
           npm ci --ignore-scripts
+          npm run build
           npm test
       - uses: actions/configure-pages@v5
       - name: Prepare public files
         run: |
           mkdir _site
-          cp index.html raport.html style.css fonts.css app.js pricing.mjs _site/
+          cp index.html en.html uk.html raport.html style.css fonts.css app.js pricing.mjs language.mjs _site/
           cp -r assets _site/
       - uses: actions/upload-pages-artifact@v3
         with:

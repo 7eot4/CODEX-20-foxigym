@@ -2,6 +2,20 @@
 
 Responsywna, interaktywna wersja poglądowa strony klubu w Mszanie Dolnej. GitHub Pages, bez zmiany domeny i bez płatnych usług.
 
+## Wersje językowe i nowa prezentacja informacji
+
+Polski: `index.html`, angielski: `en.html`, ukraiński: `uk.html` (UA w interfejsie, prawidłowy kod języka `uk`). Przełącznik ma lokalne flagi SVG i nazwy języków; działa również bez JavaScript. Z JavaScript zachowuje bieżącą sekcję. Nie zmienia języka automatycznie i nie zapisuje wyboru w cookie.
+
+Źródłem treści jest polski `index.html`. `translations.mjs` zawiera tłumaczenia, a `language.mjs` komunikaty interaktywne. Po zmianie treści: `npm run build`, następnie `npm test`. Brakujące tłumaczenie zatrzymuje generowanie. `node build-languages.mjs --check` kontroluje zgodność wygenerowanych wersji. Nie edytuj ręcznie plików EN/UK. Raport pozostaje po polsku; odnośniki w tłumaczeniach to wskazują. Znaczenie i redakcję tłumaczeń przejrzano osobno; nie przeprowadzono niezależnej korekty przez native speakera.
+
+Oryginalne logo klubu znajduje się w stopce; zachowano dotychczasowy styl nagłówka. Widoczne numery telefonu oraz odnośniki do dzwonienia mają prefiks +48.
+
+Grafik w sekcji `#grafik` przepisano wizualnie z https://foxigym.pl/wp-content/uploads/2026/06/Zajecia-kwiecien-2025.jpg, obrazu na https://foxigym.pl/harmonogram-fitness/ (wpis z 6.06.2026). Nazwa pliku wskazuje starszy okres, a obraz nie podaje daty obowiązywania. Nie deklarujemy bieżącej aktualności. Zachowano pięć dni, dziesięć pozycji o 18:00 i 19:00 oraz oryginalne nazwy zajęć, także w tłumaczeniach. Pusta godzina 17:00 nie jest zajęciem. Nie dodano weekendów ani Step + TBC z samej legendy, którego nie ma w tabeli. Źródło i kopia oryginału są dostępne obok nowej prezentacji. Zmiany rozpiski ustala klub; aktualizacja nie jest automatyczna.
+
+Kadra i portrety pochodzą z https://foxigym.pl/o-nas/nasza-kadra/ : Emilia Wacławik-Kapłon, Robert Dudzik, Izabela Fudala i Patrycja Swachta. Opisy są skrótami profili klubu, nie niezależnym potwierdzeniem kwalifikacji ani aktualnego zatrudnienia. Przy braku portretu użyto inicjałów. Aktualność składu zaznaczona przy sekcji. Oryginalne logo: https://foxigym.pl/wp-content/uploads/2015/06/logo-retina@2x.png .
+
+Łącznie 14 testów obejmuje także kompletność języków, przełącznik, prefiksy telefonów, kadrę i zachowanie rozpiski. Font Manrope zweryfikowano pod kątem ukraińskich liter ІЇЄҐіїєґ; jest używany również do ukraińskich nagłówków, ponieważ Barlow Condensed ich nie zawiera. Podgląd w rzeczywistej przeglądarce pozostaje niedostępny w tej sesji.
+
 ## Obsługa projektu
 
 - `index.html`, `style.css`: treść i wygląd.
@@ -10,7 +24,7 @@ Responsywna, interaktywna wersja poglądowa strony klubu w Mszanie Dolnej. GitHu
 - `raport.html`: raport porównania czterech innych stron i priorytety rozwoju, dostępny także w stopce strony.
 - `assets/`: zdjęcia klubu oraz lokalne fonty Barlow Condensed i Manrope. Licencje fontów w `assets/fonts/*-OFL.txt`.
 
-Instalacja narzędzi testowych: `npm ci`. Testy: `npm test`. W PowerShell z blokadą skryptów użyj `npm.cmd`. Podgląd: `python -m http.server 8765`. Strona działa bez procesu budowania; narzędzia Node służą wyłącznie do testów.
+Instalacja narzędzi: `npm ci`. Generowanie języków: `npm run build`. Testy: `npm test`. W PowerShell z blokadą skryptów użyj `npm.cmd`. Podgląd: `python -m http.server 8765`. Opublikowana strona składa się ze statycznych plików; Node służy do przygotowania języków i testów.
 
 Push do `main` uruchamia testy i publikację. Workflow kopiuje wyłącznie jawnie wymienione pliki strony i `assets/`. Pliki testów, dokumentacja i zależności nie trafiają do paczki GitHub Pages. Repozytorium pozostaje publiczne.
 

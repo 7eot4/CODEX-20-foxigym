@@ -1,4 +1,30 @@
 import { comparePlans } from './pricing.mjs';
+import { ui } from './language.mjs';
+const language = document.documentElement.lang;
+const text = ui[language] || ui.pl;
+
+const languagePicker = document.querySelector('.language-picker');
+languagePicker?.querySelectorAll('[data-language]').forEach(link => {
+  link.addEventListener('click', () => { link.hash = window.location.hash; });
+});
+document.addEventListener('click', event => {
+  if (languagePicker && !languagePicker.contains(event.target)) languagePicker.open = false;
+});
+languagePicker?.addEventListener('keydown', event => {
+  if (event.key === 'Escape') { languagePicker.open = false; languagePicker.querySelector('summary').focus(); }
+});
+
+const scheduleToolbar = document.querySelector('.schedule-toolbar');
+if (scheduleToolbar) {
+  scheduleToolbar.hidden = false;
+  scheduleToolbar.querySelectorAll('[data-day]').forEach(button => button.addEventListener('click', () => {
+    const day = button.dataset.day;
+    scheduleToolbar.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    document.querySelectorAll('[data-schedule-day]').forEach(group => { group.hidden = day !== 'all' && group.dataset.scheduleDay !== day; });
+    document.querySelector('.schedule-grid').classList.toggle('single-day', day !== 'all');
+    document.querySelector('#schedule-status').textContent = button.textContent;
+  }));
+}
 
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
@@ -14,15 +40,15 @@ navigation.addEventListener('click', event => { if (event.target.closest('a')) c
 header.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { closeMenu(); menu.focus(); } });
 window.matchMedia('(min-width: 851px)').addEventListener('change', closeMenu);
 
-const money = amount => `${new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(amount)} zł`;
+const money = amount => new Intl.NumberFormat(text.locale, { style: 'currency', currency: 'PLN', maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(amount);
 const visits = document.querySelector('#visits');
 const membership = document.querySelector('#new-member');
 function updateCalculator() {
   const count = Number(visits.value), result = comparePlans(count, membership.checked);
   document.querySelector('#visit-count').value = count;
-  document.querySelector('#best-plan').textContent = result.name;
+  document.querySelector('#best-plan').textContent = text.plans[result.id];
   document.querySelector('#best-total').textContent = money(result.total);
-  document.querySelector('#per-visit').textContent = `${money(result.perVisit)} / trening przy ${count} ${count === 1 ? 'wizycie' : 'wizytach'}`;
+  document.querySelector('#per-visit').textContent = text.perVisit(money(result.perVisit), count);
   document.querySelectorAll('[data-plan]').forEach(card => card.classList.toggle('is-recommended', card.dataset.plan === result.id));
 }
 document.querySelector('.calculator').hidden = false;
@@ -34,8 +60,8 @@ let currentStep = 0, expanded = false;
 function updateSteps() {
   steps.forEach((step, index) => { step.hidden = !expanded && index !== currentStep; });
   previous.disabled = expanded || currentStep === 0; next.disabled = expanded || currentStep === steps.length - 1;
-  document.querySelector('#step-progress').textContent = expanded ? 'Cała instrukcja wejścia i wyjścia' : `Krok ${currentStep + 1} z ${steps.length}: ${steps[currentStep].querySelector('h3').textContent}`;
-  showAll.textContent = expanded ? 'Wróć do instrukcji krok po kroku' : 'Pokaż całą instrukcję';
+  document.querySelector('#step-progress').textContent = expanded ? text.all : text.step(currentStep + 1, steps.length, steps[currentStep].querySelector('h3').textContent);
+  showAll.textContent = expanded ? text.collapse : text.expand;
 }
 const stepControls = document.querySelector('.step-controls');
 document.querySelector('.access-steps').prepend(stepControls);
@@ -70,8 +96,8 @@ const copy = document.querySelector('#copy-address');
 if (navigator.clipboard && window.isSecureContext) {
   copy.hidden = false;
   copy.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText('FoxiGym, ul. Starowiejska 2n, 34-730 Mszana Dolna, Galeria Echo Centrum'); document.querySelector('#copy-status').textContent = 'Adres skopiowany. Możesz wkleić go do nawigacji.'; }
-    catch { document.querySelector('#copy-status').textContent = 'Nie udało się skopiować. Adres: Starowiejska 2n, 34-730 Mszana Dolna.'; }
+    try { await navigator.clipboard.writeText('FoxiGym, ul. Starowiejska 2n, 34-730 Mszana Dolna, Galeria Echo Centrum'); document.querySelector('#copy-status').textContent = text.copied; }
+    catch { document.querySelector('#copy-status').textContent = text.copyFailed; }
   });
 }
 if ('IntersectionObserver' in window) {

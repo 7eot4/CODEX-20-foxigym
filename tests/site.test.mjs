@@ -3,22 +3,25 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { Window } from 'happy-dom';
 import { comparePlans } from '../pricing.mjs';
+import { ui } from '../language.mjs';
+import { generatePages } from '../build-languages.mjs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const script = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const report = readFileSync(new URL('../raport.html', import.meta.url), 'utf8');
 
-function setup(secure = true) {
+function setup(secure = true, language = 'pl') {
   const window = new Window({ url: 'https://example.com/foxigym/' });
   // Happy DOM does not infer secure-context status from HTTPS.
   Object.defineProperty(window, 'isSecureContext', { value: secure });
-  window.document.write(html);
+  window.document.write(language === 'pl' ? html : readFileSync(new URL(`../${language}.html`, import.meta.url), 'utf8'));
   window.comparePlans = comparePlans;
+  window.ui = ui;
   const dialog = window.document.querySelector('dialog');
   // Modal rendering and native Escape behavior require a real browser.
   dialog.showModal = () => { dialog.open = true; };
   dialog.close = () => { dialog.open = false; dialog.dispatchEvent(new window.Event('close')); };
-  window.eval(script.replace("import { comparePlans } from './pricing.mjs';", 'const comparePlans = window.comparePlans;'));
+  window.eval(script.replace("import { comparePlans } from './pricing.mjs';", 'const comparePlans = window.comparePlans;').replace("import { ui } from './language.mjs';", 'const ui = window.ui;'));
   return window;
 }
 
@@ -132,4 +135,83 @@ test('both pages have unique IDs, valid local references and no corrupted Polish
     w.happyDOM.abort();
   }
   assert.match(html, /Dostęp na kartę 24\/7/); assert.match(report, /ELITE Fitness/);
+});
+
+test('PL, EN and UK pages are complete generated translations with working no-JS language links', () => {
+  const generated = generatePages(html);
+  for (const [file, source] of Object.entries(generated)) {
+    assert.equal(readFileSync(new URL('../' + file, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), source);
+    const w = new Window(); w.document.write(source); const d = w.document;
+    const language = file === 'index.html' ? 'pl' : file.slice(0, 2);
+    assert.equal(d.documentElement.lang, language);
+    assert.equal(d.querySelectorAll('link[rel=alternate]').length, 3);
+    assert.equal(d.querySelectorAll('.language-options a[aria-current=page]').length, 1);
+    assert.equal(d.querySelector('.language-options a[aria-current=page]').dataset.language, language);
+    assert.equal(d.querySelector('.current-language').textContent, language === 'uk' ? 'UA' : language.toUpperCase());
+    for (const a of d.querySelectorAll('[data-language]')) assert.ok(existsSync(new URL('../' + a.getAttribute('href'), import.meta.url)));
+    for (const a of d.querySelectorAll('a[href^="tel:"]')) {
+      assert.match(a.getAttribute('href'), /^tel:\+48/);
+      if (/\d/.test(a.textContent)) assert.match(a.textContent, /\+48/);
+    }
+    assert.ok(d.querySelector('img[src="assets/foxigym-original.png"]'));
+    assert.equal(d.querySelectorAll('.team-card').length, 4);
+    const ids = [...d.querySelectorAll('[id]')].map(e => e.id); assert.equal(new Set(ids).size, ids.length);
+    for (const a of d.querySelectorAll('a[href^="#"]')) assert.ok(d.getElementById(a.hash.slice(1)), a.href);
+    assert.doesNotMatch(source, /\uFFFD/);
+    w.happyDOM.abort();
+  }
+});
+
+test('missing translations fail instead of silently leaving Polish visitor text', () => {
+  assert.throws(() => generatePages(html.replace('Twoja przestrzeń.', 'NOWY NIEPRZETŁUMACZONY TEKST')), /Missing translations/);
+});
+
+test('all languages retain exact original class names, days and times', () => {
+  const expected = [
+    ['mon', ['18:00', 'Cardio + ABT'], ['19:00', 'Fitness Light']],
+    ['tue', ['18:00', 'BPU'], ['19:00', 'Fitness Light']],
+    ['wed', ['18:00', 'Trening obwodowy'], ['19:00', 'Fitness Light']],
+    ['thu', ['18:00', 'Interwał'], ['19:00', 'Fitness Light']],
+    ['fri', ['18:00', 'FBW'], ['19:00', 'Pilates basic']],
+  ];
+  for (const language of ['pl', 'en', 'uk']) {
+    const w = setup(true, language), d = w.document;
+    const actual = [...d.querySelectorAll('[data-schedule-day]')].map(group => [group.dataset.scheduleDay, ...[...group.querySelectorAll('li')].map(li => [li.querySelector('time').textContent, li.querySelector('span').textContent])]);
+    assert.deepEqual(actual, expected);
+    assert.equal(d.querySelectorAll('.schedule-day').length, 5);
+    const buttons = d.querySelectorAll('[data-day]');
+    buttons[3].click();
+    assert.equal([...d.querySelectorAll('.schedule-day')].filter(el => !el.hidden).length, 1);
+    assert.equal(d.querySelector('.schedule-day:not([hidden])').dataset.scheduleDay, 'wed');
+    assert.equal(d.querySelectorAll('[data-day][aria-pressed=true]').length, 1);
+    buttons[0].click(); assert.equal([...d.querySelectorAll('.schedule-day')].filter(el => !el.hidden).length, 5);
+    w.happyDOM.abort();
+  }
+});
+
+test('dynamic calculator and card instructions use the selected language', () => {
+  for (const language of ['en', 'uk']) {
+    const w = setup(true, language), d = w.document;
+    assert.equal(d.querySelector('#best-plan').textContent, ui[language].plans.eight);
+    d.querySelector('#visits').value = 9; d.querySelector('#visits').dispatchEvent(new w.Event('input'));
+    assert.equal(d.querySelector('#best-plan').textContent, ui[language].plans.open);
+    assert.match(d.querySelector('#best-total').textContent, /175/);
+    d.querySelector('#show-all-steps').click();
+    assert.equal(d.querySelector('#step-progress').textContent, ui[language].all);
+    assert.equal(d.querySelector('#show-all-steps').textContent, ui[language].collapse);
+    d.querySelector('#show-all-steps').click(); d.querySelector('#next-step').click();
+    assert.match(d.querySelector('#step-progress').textContent, language === 'en' ? /Step 2 of 4/ : /Крок 2 із 4/);
+    w.happyDOM.abort();
+  }
+});
+
+test('language switch preserves the section and closes by Escape', () => {
+  const w = setup(), d = w.document;
+  w.location.hash = '#grafik';
+  const picker = d.querySelector('.language-picker'); picker.open = true;
+  const link = picker.querySelector('[data-language=en]'); link.click();
+  assert.equal(link.hash, '#grafik');
+  picker.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  assert.equal(picker.open, false); assert.equal(d.activeElement, picker.querySelector('summary'));
+  w.happyDOM.abort();
 });
