@@ -15,3 +15,11 @@ Edytuj `index.html` i `style.css`. Brak zależności, formularzy, analityki i pl
 - https://foxigym.pl/galeria/ — zdjęcia istniejącego klubu: 001-1024x682.jpg i 003-1024x683.jpg. Materiały klubu wykorzystane w projekcie jego odświeżenia; nie są udostępniane na otwartej licencji.
 
 Podgląd lokalny: `python -m http.server 8765`.
+
+## Aktualizacja: wej?cie bezobs?ugowe
+
+Dost?p 24/7 przekazany bezpo?rednio przez zleceniodawc? 8.12.2026. Nie zosta? niezale?nie potwierdzony w publicznym ?r?dle klubu; starszy komunikat z 23.10.2024 nadal podaje 6?23. Rozbie?no?? jawnie oznaczono przy instrukcji.
+
+Procedura karty oraz przycisku wyj?ciowego: https://foxigym.pl/nowe-godziny-otwarcia-klubu/ . Nie ustalono dok?adnego po?o?enia czytnik?w wzgl?dem drzwi; nie dodano niepotwierdzonych opis?w ani ilustracji.
+
+Profil https://www.facebook.com/Foxigym/ potwierdzony odno?nikiem z oficjalnej strony. Pr?by odczytu profilu, sekcji film?w i wyszukiwania publicznego nie udost?pni?y filmu instrukta?owego; link prowadzi do profilu i nie jest przedstawiany jako link do filmu.
