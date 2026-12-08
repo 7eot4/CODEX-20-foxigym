@@ -38,7 +38,7 @@ menu.addEventListener('click', () => {
 });
 navigation.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
 header.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { closeMenu(); menu.focus(); } });
-window.matchMedia('(min-width: 981px)').addEventListener('change', closeMenu);
+window.matchMedia('(min-width: 1101px)').addEventListener('change', closeMenu);
 
 const money = amount => new Intl.NumberFormat(text.locale, { style: 'currency', currency: 'PLN', maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(amount);
 const visits = document.querySelector('#visits');
