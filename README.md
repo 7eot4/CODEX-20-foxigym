@@ -8,7 +8,7 @@ Poprawiono odmianę licznika treningów, zagnieżdżoną obsługę Escape i rese
 
 Wielkość głównego telefonu skaluje się zamiast pozostawać stale na 46 px, również z fontem Manrope w UK. Odczyt tabel hmtx/cmap fontu dał około 347,6 px szerokości napisu przy 46 px i 208,9 px przy 28 px (bez kerningu, z uwzględnieniem letter-spacing). Przy szerokości okna 601 px reguły CSS dają kolumnę około 246 px. To dowód ryzyka niepotrzebnego łamania numeru, nie wynik pomiaru przeglądarkowego.
 
-22 testy przechodzą. Wyniki przeglądu element po elemencie zapisano w istniejącym `raport.html#audyt`. Przeglądarka i natywny host są niedostępne; nie obejrzano rzeczywistych renderów ani nie zmierzono prostokątów elementów w przeglądarce. Wizualne potwierdzenie wyrównania, zawinięć, kadrowania logo i sąsiedztwa elementów przy szerokościach 320/375/768/1024/1440 px pozostaje wymagane. Nie przedstawiać tego etapu jako zakończonego pełnego audytu wizualnego.
+23 testy przechodzą. Podświetlenie nawigacji uwzględnia przewijanie w obie strony, powrót na początek, wysokość nagłówka i koniec strony. Sprawdzono logikę na zadanych współrzędnych. Wyniki przeglądu element po elemencie zapisano w istniejącym `raport.html#audyt`. Przeglądarka i natywny host są niedostępne; nie obejrzano rzeczywistych renderów ani nie zmierzono prostokątów elementów w przeglądarce. Wizualne potwierdzenie wyrównania, zawinięć, kadrowania logo i sąsiedztwa elementów przy szerokościach 320/375/768/1024/1440 px pozostaje wymagane. Nie przedstawiać tego etapu jako zakończonego pełnego audytu wizualnego.
 
 ## Aktualny kierunek wizualny — logo Facebooka
 

@@ -10,7 +10,7 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const script = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const report = readFileSync(new URL('../raport.html', import.meta.url), 'utf8');
 
-function setup(secure = true, language = 'pl') {
+function setup(secure = true, language = 'pl', beforeScript = () => {}) {
   const window = new Window({ url: 'https://example.com/foxigym/' });
   // Happy DOM does not infer secure-context status from HTTPS.
   Object.defineProperty(window, 'isSecureContext', { value: secure });
@@ -21,6 +21,7 @@ function setup(secure = true, language = 'pl') {
   // Modal rendering and native Escape behavior require a real browser.
   dialog.showModal = () => { dialog.open = true; };
   dialog.close = () => { dialog.open = false; dialog.dispatchEvent(new window.Event('close')); };
+  beforeScript(window);
   window.eval(script.replace("import { comparePlans } from './pricing.mjs';", 'const comparePlans = window.comparePlans;').replace("import { ui } from './language.mjs';", 'const ui = window.ui;'));
   return window;
 }
@@ -329,4 +330,40 @@ test('printing reveals the full timetable and restores the selected day afterwar
   w.dispatchEvent(new w.Event('afterprint')); assert.equal(visible().length, 1);
   assert.equal(visible()[0].dataset.scheduleDay, 'wed');
   w.happyDOM.abort();
+});
+
+test('current navigation follows scroll in both directions, clears at the hero and reaches the footer', () => {
+  for (const language of ['pl', 'en', 'uk']) {
+    let scroll = 0, headerBottom = 80, frame;
+    const ids = ['oferta', 'karnety', 'wejscie', 'grafik', 'kadra', 'kontakt'];
+    const w = setup(true, language, window => {
+      window.requestAnimationFrame = callback => { frame = callback; return 1; };
+      window.document.querySelector('.site-header').getBoundingClientRect = () => ({ bottom: headerBottom });
+      ids.forEach((id, index) => {
+        window.document.getElementById(id).getBoundingClientRect = () => ({ top: 800 + index * 1000 - scroll });
+      });
+      Object.defineProperty(window.document.documentElement, 'scrollHeight', { get: () => 6500 });
+      Object.defineProperty(window, 'innerHeight', { value: 900 });
+      Object.defineProperty(window, 'scrollY', { get: () => scroll });
+    });
+    const current = () => w.document.querySelector('#navigation [aria-current]')?.hash ?? null;
+    const move = (position, event = 'scroll') => {
+      scroll = position;
+      w.dispatchEvent(new w.Event(event));
+      assert.equal(typeof frame, 'function');
+      const callback = frame; frame = null; callback();
+    };
+    assert.equal(current(), null);
+    move(720); assert.equal(current(), '#oferta');
+    move(2720); assert.equal(current(), '#wejscie');
+    move(2200); assert.equal(current(), '#karnety');
+    move(0); assert.equal(current(), null);
+    move(5600); assert.equal(current(), '#kontakt');
+    move(4700); assert.equal(current(), '#kadra');
+    move(650); assert.equal(current(), null);
+    headerBottom = 150;
+    move(650, 'resize'); assert.equal(current(), '#oferta');
+    assert.equal(w.document.querySelectorAll('#navigation [aria-current]').length, 1);
+    w.happyDOM.abort();
+  }
 });

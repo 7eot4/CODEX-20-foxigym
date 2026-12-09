@@ -118,11 +118,32 @@ if (navigator.clipboard && window.isSecureContext) {
     catch { document.querySelector('#copy-status').textContent = text.copyFailed; }
   });
 }
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) if (entry.isIntersecting) navigation.querySelectorAll('a').forEach(link => {
-      if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
-    });
-  }, { rootMargin: '-15% 0px -55% 0px', threshold: 0 });
-  navigation.querySelectorAll('a').forEach(link => { const target = document.querySelector(link.hash); if (target) observer.observe(target); });
+const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')].map(link => ({
+  link, target: document.querySelector(link.hash),
+})).filter(item => item.target);
+function updateCurrentSection() {
+  const boundary = header.getBoundingClientRect().bottom + 24;
+  let current = null;
+  for (const item of sectionLinks) {
+    if (item.target.getBoundingClientRect().top <= boundary) current = item.link;
+  }
+  const pageHeight = document.documentElement.scrollHeight;
+  if (pageHeight > window.innerHeight && window.scrollY + window.innerHeight >= pageHeight - 2) {
+    current = sectionLinks.at(-1)?.link;
+  }
+  sectionLinks.forEach(({ link }) => {
+    if (link === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
 }
+let sectionUpdatePending = false;
+function scheduleSectionUpdate() {
+  if (sectionUpdatePending) return;
+  sectionUpdatePending = true;
+  window.requestAnimationFrame(() => { sectionUpdatePending = false; updateCurrentSection(); });
+}
+window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
+window.addEventListener('resize', scheduleSectionUpdate);
+window.addEventListener('load', scheduleSectionUpdate);
+document.fonts?.ready.then(scheduleSectionUpdate);
+updateCurrentSection();
