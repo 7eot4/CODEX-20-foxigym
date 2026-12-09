@@ -47,6 +47,8 @@ p { margin-bottom: 20px; }
 .text-link { font-size: 14px; font-weight: 700; text-decoration: underline; text-decoration-color: #63816a; text-underline-offset: 6px; }
 .button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 52px; padding: 14px 23px; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: #051408; font-size: 14px; font-weight: 800; line-height: 1.5; transition: background .2s, border-color .2s; }
 .button:hover { background: var(--accent-hover); border-color: var(--accent-hover); text-decoration: none; }
+.call-button { max-width: 100%; text-align: center; }
+.call-button svg { width: 18px; height: 18px; flex: 0 0 18px; }
 .button.outline, .button.glass { background: transparent; border-color: #616d65; color: var(--text); }
 .button.outline:hover, .button.glass:hover { border-color: var(--accent); background: #31b54612; }
 
@@ -102,8 +104,9 @@ p { margin-bottom: 20px; }
 .quick-info>div+div { padding-left: 28px; border-left: 1px solid var(--line); }
 .quick-info .eyebrow { margin: 0 0 6px; color: #8b9b90; font-size: 11px; }
 .quick-info strong, .quick-info .phone { font-size: 16px; font-weight: 800; }
-.quick-info a:not(.phone), .quick-info>div>span:last-child { color: var(--muted); font-size: 14px; }
-.quick-info a:not(.phone) { text-decoration: underline; text-underline-offset: 4px; }
+.quick-info a:not(.button), .quick-info>div>span:last-child { color: var(--muted); font-size: 14px; }
+.quick-info a:not(.button) { text-decoration: underline; text-underline-offset: 4px; }
+.quick-info .call-button { align-self: start; }
 
 .section-head { display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; gap: 75px; margin-bottom: 40px; }
 :where(.section-head,.training-grid,.prices,.gallery,.access-layout,.split,.faq-layout,.schedule-grid,.team-grid,.calculator)>* { min-width: 0; }
@@ -238,7 +241,8 @@ address { color: var(--muted); font-size: 14px; font-style: normal; line-height:
 #copy-status:empty { display: none; }
 #copy-status:not(:empty) { margin: 12px 0 0; }
 .contact-details>a { display: block; width: fit-content; margin-bottom: 7px; font-size: 21px; }
-.contact-details .main-phone { max-width: 100%; margin-bottom: 12px; color: var(--accent); font: 700 clamp(28px,3.8vw,46px)/1.2 var(--heading); letter-spacing: -.5px; }
+.contact-details .main-phone { max-width: 100%; color: var(--text); font-size: 21px; font-weight: 600; }
+.contact-details>.call-button { display: inline-flex; margin-bottom: 16px; font-size: 14px; }
 .reception { display: flex; flex-direction: column; gap: 5px; margin: 25px 0; color: var(--muted); font-size: 14px; }
 .reception strong { color: var(--text); }
 .reception small { margin-top: 8px; font-size: 14px; }

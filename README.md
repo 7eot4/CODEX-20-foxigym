@@ -89,3 +89,5 @@ Brak płatności, rezerwacji, kont, analityki i plików cookie aplikacji. Fonty 
 Dziewięć testów: progi kalkulatora i naliczenie opłaty, aktualizacje widoku, granice instrukcji i wydruk, menu, galeria, powodzenie i błąd kopiowania, niedostępny schowek w niezabezpieczonym kontekście, działanie treści bez JavaScript, odnośniki i kodowanie polskich znaków. Interakcje testowane w Happy DOM; natywne renderowanie modalu i Escape wymagają rzeczywistej przeglądarki. W tej sesji przeglądarka jest niedostępna. Nie deklarujemy wizualnego odbioru mobilnego, pomiarów Lighthouse ani pełnego audytu WCAG.
 
 Przed użyciem jako oficjalnej strony: potwierdzić aktualny dostęp 24/7, procedurę, godziny recepcji i cennik, dostarczyć aktualne zdjęcia czytników, wykonać odbiór wizualny i podłączyć zatwierdzony system sprzedaży/rezerwacji.
+
+Przyciski telefonu: pięć wyraźnych odnośników połączenia w skrócie informacji, instrukcji wejścia, grafiku, FAQ i kontakcie. Etykiety PL/EN/UK oraz dekoracyjna ikona słuchawki; numery +48 pozostają czytelne w kontakcie. Użyto natywnego tel:, bez dodatkowego skryptu i bez automatycznego inicjowania rozmowy.

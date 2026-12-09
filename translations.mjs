@@ -1,6 +1,9 @@
 // PL is the source. Names, addresses and the club's original class names stay unchanged.
 // Each row contains [Polish source, English, Ukrainian]. Missing text stops the build.
 export const translations = [
+['Zadzwoń do nas', 'Call us', 'Зателефонуй нам'],
+['Zadzwoń do recepcji', 'Call reception', 'Зателефонуй на рецепцію'],
+['Zadzwoń i zarezerwuj', 'Call to book', 'Зателефонуй, щоб записатися'],
 ['ZOBACZ WNĘTRZE KLUBU','SEE INSIDE THE GYM','ПОГЛЯНЬ НА ІНТЕР’ЄР КЛУБУ'],
 ['Zobacz grafik na stronie','View the timetable below','Переглянути розклад на сайті'],['Czytelny grafik znajdziesz poniżej, wraz z odnośnikiem do oryginalnej publikacji klubu.','Find the readable timetable below, with a link to the club’s original publication.','Нижче є зручний розклад із посиланням на оригінальну публікацію клубу.'],['Zapytaj o wejście','Ask about a visit','Запитай про візит'],['Zapytaj o 8 wejść','Ask about 8 visits','Запитай про 8 відвідувань'],['Zapytaj o Open','Ask about unlimited access','Запитай про безліміт'],
 ['Profile FoxiGym','FoxiGym social profiles','Соціальні сторінки FoxiGym'],
