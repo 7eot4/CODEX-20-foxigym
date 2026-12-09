@@ -248,7 +248,7 @@ address { color: var(--muted); font-size: 14px; font-style: normal; line-height:
 .reception small { margin-top: 8px; font-size: 14px; }
 footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 25px; padding-block: 28px; }
 .original-brand { display: block; width: 165px; flex-shrink: 0; }
-.original-brand img { width: 165px; height: 55px; object-fit: cover; object-position: center 50%; }
+.original-brand img { width: 165px; height: 55px; object-fit: cover; object-position: center 50%; mix-blend-mode: screen; }
 footer p { margin: 0; color: var(--muted); font-size: 12px; }
 footer>div:not(.social-icons) { display: flex; flex-direction: column; gap: 8px; color: var(--muted); font-size: 12px; }
 footer>a:last-child { font-size: 12px; }
