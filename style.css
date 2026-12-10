@@ -164,8 +164,8 @@ input[type=range] { display: block; width: 100%; min-height: 24px; margin: 30px 
 .gallery-item { position: relative; border-radius: 4px; overflow: hidden; }
 .gallery-item img { width: 100%; height: 370px; object-fit: cover; filter: saturate(.7); transition: filter .3s; }
 .gallery-item:hover img { filter: saturate(1); }
-.gallery-item>span { position: absolute; bottom: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 50px 25px 22px; background: linear-gradient(transparent,#080d0aee); font-size: 14px; font-weight: 700; }
-.gallery-item b { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #ffffff60; border-radius: 50%; font-size: 25px; font-weight: 400; }
+.gallery-item>span { position: absolute; bottom: 0; left: 0; right: 0; padding: 50px 74px 22px 25px; background: linear-gradient(transparent,#080d0aee); font-size: 14px; font-weight: 700; }
+.gallery-item b { position: absolute; right: 25px; bottom: 22px; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #ffffff60; border-radius: 50%; font-size: 25px; font-weight: 400; line-height: 1; }
 .gallery+.fine { margin-top: 18px; }
 
 .access { background: #141a16; border-block: 1px solid var(--line); }
