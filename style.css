@@ -176,7 +176,8 @@ input[type=range] { display: block; width: 100%; min-height: 24px; margin: 30px 
 .access-step h3 { margin-bottom: 15px; font-size: 28px; }
 .access-step .eyebrow { margin-bottom: 10px; font-size: 11px; }
 .access-step p:last-child { margin: 0; color: var(--muted); font-size: 16px; }
-.step-icon { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #34503c; border-radius: 3px; color: var(--accent); font-size: 30px; }
+.step-icon { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #34503c; border-radius: 3px; color: var(--accent); line-height: 1; }
+.step-icon svg { display: block; width: 24px; height: 24px; }
 .access-panel { padding: 5px 15px; }
 .access-mark { margin-bottom: 24px; font: 700 95px/.95 var(--heading); color: #f5f6f5; letter-spacing: -3px; }
 .access-mark span { color: var(--accent); }
@@ -307,7 +308,8 @@ html[lang=uk] .price { font-size: 46px; }
   .quick-info>div:last-child { display: none; }
   .access-layout { gap: 30px; grid-template-columns: 1.3fr 1fr; }
   .access-step { padding: 22px; gap: 15px; }
-  .step-icon { width: 34px; height: 34px; font-size: 24px; }
+  .step-icon { width: 34px; height: 34px; }
+  .step-icon svg { width: 20px; height: 20px; }
   .access-step h3 { font-size: 25px; }
   .access-mark { font-size: 80px; }
   .access-panel h3 { font-size: 30px; }
