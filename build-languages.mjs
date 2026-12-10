@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { Window } from 'happy-dom';
 import { translations } from './translations.mjs';
 
-const base = 'https://7eot4.github.io/CODEX-20-foxigym/';
+const base = 'https://7eot4.github.io/foxigym/';
 export const pages = { pl: 'index.html', en: 'en.html', uk: 'uk.html' };
 const unchanged = new Set(['FOXI', 'GYM', 'FITNESS CLUB · MSZANA DOLNA', 'Starowiejska 2n', 'Galeria Echo Centrum', 'FoxiGym · Galeria Echo Centrum', 'Starowiejska 2n, 34-730 Mszana Dolna', 'info@foxigym.pl', 'foxigym.pl', 'Emilia Wacławik-Kapłon', 'Robert Dudzik']);
 export function generatePages(source) {

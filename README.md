@@ -94,6 +94,6 @@ Przyciski telefonu: pięć wyraźnych odnośników połączenia w skrócie infor
 
 ## Druga publikacja: początkowe kolory, układ przewijany
 
-Adres: https://7eot4.github.io/CODEX-20-foxigym/wersja-pierwotna/
+Adres: https://7eot4.github.io/foxigym/wersja-pierwotna/
 
 `build-color-version.mjs` generuje PL/EN/UK i oddzielny arkusz kolorów ze wspólnej aktualnej treści. Kolory pochodzą z pierwszego commitu projektu `c0f15c6`: limonka #D9FA49, grafit #171918, panele #222522. Nie jest to kopia starego serwisu klubu ani przywrócenie starego kodu. Obecna zielona wersja jest zachowana. Generator nie przywraca paska podglądu ani wycofanych podstron. 24 testy przechodzą, w tym zgodność sekcji i odnośników drugiej publikacji. Odbiór wizualny pozostaje niezweryfikowany.

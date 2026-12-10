@@ -32,9 +32,9 @@ export function generateColorVersion(source, css) {
     }
     d.querySelectorAll('.brand-mark img,.original-brand img').forEach(img => { img.src = 'logo-lime.svg'; });
     d.querySelector('link[rel="icon"]').href = 'favicon-lime.svg';
-    d.querySelector('link[rel="canonical"]').href = 'https://7eot4.github.io/CODEX-20-foxigym/wersja-pierwotna/' + file;
+    d.querySelector('link[rel="canonical"]').href = 'https://7eot4.github.io/foxigym/wersja-pierwotna/' + file;
     d.querySelectorAll('link[rel="alternate"]').forEach(link => {
-      link.href = 'https://7eot4.github.io/CODEX-20-foxigym/wersja-pierwotna/' + { pl: 'index.html', en: 'en.html', uk: 'uk.html' }[link.hreflang];
+      link.href = 'https://7eot4.github.io/foxigym/wersja-pierwotna/' + { pl: 'index.html', en: 'en.html', uk: 'uk.html' }[link.hreflang];
     });
     const back = d.createElement('a'); back.href = '../' + file;
     back.textContent = { pl: 'Wersja w obecnych kolorach', en: 'Current colour version', uk: 'Версія в поточних кольорах' }[d.documentElement.lang];
