@@ -210,13 +210,16 @@ input[type=range] { display: block; width: 100%; min-height: 24px; margin: 30px 
 .schedule-toolbar button[aria-pressed=true] { background: var(--accent-dark); color: #fff; border-color: var(--accent-dark); }
 .schedule-toolbar button:hover { border-color: var(--accent-dark); }
 .schedule-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 14px; }
-.schedule-grid.single-day { grid-template-columns: minmax(0,420px); }
+.schedule-grid.single-day { grid-template-columns: minmax(0,360px); }
 .schedule-day { padding: 22px 18px; border: 1px solid #d0d9d3; border-radius: 4px; background: #fff; }
 .schedule-day h3 { margin-bottom: 22px; font-size: 27px; }
 .schedule-day ul { padding: 0; margin: 0; list-style: none; }
 .schedule-day li { display: flex; flex-direction: column; gap: 9px; padding: 17px 0; border-top: 1px solid #dbe3de; }
 .schedule-day time { color: var(--accent-dark); font-size: 22px; font-weight: 800; }
 .schedule-day li span { font-size: 14px; font-weight: 700; }
+.schedule-grid.single-day .schedule-day li { flex-direction: row; align-items: baseline; gap: 18px; }
+.schedule-grid.single-day .schedule-day time { flex: 0 0 66px; }
+.schedule-grid.single-day .schedule-day li span { min-width: 0; }
 .schedule-note { margin-top: 24px; }
 .team-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
 .team-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); overflow: hidden; }
@@ -381,7 +384,6 @@ html[lang=uk] .price { font-size: 46px; }
   .first-visit h3 { font-size: 37px; }
   .first-visit .button { width: 100%; }
   .schedule-grid { grid-template-columns: 1fr; }
-  .schedule-grid.single-day { grid-template-columns: 1fr; }
   .schedule-day { padding: 22px; }
   .schedule-day h3 { font-size: 30px; }
   .schedule-day li { flex-direction: row; align-items: baseline; gap: 25px; }
