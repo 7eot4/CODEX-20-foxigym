@@ -137,7 +137,7 @@ p { margin-bottom: 20px; }
 .calculator-controls>label:first-child { display: block; font-size: 16px; font-weight: 700; }
 .calculator output { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; margin-inline: 3px; padding: 1px 8px; border-radius: 3px; background: #e4f1e7; color: var(--accent-dark); font-size: 24px; }
 .calculator output, #best-total, .price, .schedule-day time, .main-phone { font-variant-numeric: tabular-nums; }
-input[type=range] { display: block; width: 100%; min-height: 24px; margin: 30px 0 8px; accent-color: var(--accent-dark); cursor: pointer; }
+input[type=range] { display: block; width: 100%; min-height: 44px; margin: 20px 0 8px; accent-color: var(--accent-dark); cursor: pointer; }
 .range-labels { display: flex; justify-content: space-between; color: #5e6b62; font-size: 14px; }
 .checkbox { display: flex; align-items: flex-start; gap: 10px; margin-top: 25px; color: #56615a; font-size: 14px; }
 .checkbox input { width: 17px; height: 17px; margin-top: 4px; flex-shrink: 0; accent-color: var(--accent-dark); }
@@ -296,12 +296,14 @@ html[lang=uk] .price { font-size: 46px; }
 }
 @media (max-width:1100px) {
   .site-header { grid-template-columns: 1fr auto auto; grid-template-areas: 'brand social menu' 'nav nav nav' 'language language language'; padding: 10px 24px; gap: 0 10px; }
+  .site-header.menu-open { max-height: 100svh; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
   .menu-toggle:not([hidden]) { display: grid; }
   #navigation { justify-content: start; gap: 10px 25px; padding-top: 16px; margin-top: 10px; border-top: 1px solid var(--line); }
+  #navigation a { display: inline-flex; align-items: center; min-height: 44px; }
   .site-header.has-menu #navigation:not(.is-open) { display: none; }
   .site-header.has-menu #navigation:not(.is-open) ~ .language-picker { display: none; }
   .site-header>.language-picker { justify-self: start; margin-top: 10px; }
-  .site-header .language-options { right: auto; left: 0; }
+  .site-header .language-options { position: static; margin-top: 6px; }
   .section { padding-block: 70px; }
   .training-grid { grid-template-columns: 1fr 1fr; }
   .photo-card { grid-column: 1/-1; min-height: 370px; }
@@ -328,6 +330,9 @@ html[lang=uk] .price { font-size: 46px; }
   .first-visit h3 { font-size: 34px; }
 }
 @media (max-width:600px) {
+  .site-header.menu-open { max-height: calc(100svh - 54px - env(safe-area-inset-bottom)); max-height: calc(100dvh - 54px - env(safe-area-inset-bottom)); }
+  .checkbox { min-height: 44px; padding-block: 8px; }
+  .dialog-close { min-width: 44px; min-height: 44px; }
   html { scroll-padding-top: 86px; }
   .wrap { padding-inline: 22px; }
   .language-picker summary { gap: 7px; padding-inline: 6px; font-size: 12px; }

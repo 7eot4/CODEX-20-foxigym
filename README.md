@@ -97,3 +97,5 @@ Przyciski telefonu: pięć wyraźnych odnośników połączenia w skrócie infor
 Adres: https://7eot4.github.io/foxigym/wersja-pierwotna/
 
 `build-color-version.mjs` generuje PL/EN/UK i oddzielny arkusz kolorów ze wspólnej aktualnej treści. Kolory pochodzą z pierwszego commitu projektu `c0f15c6`: limonka #D9FA49, grafit #171918, panele #222522. Nie jest to kopia starego serwisu klubu ani przywrócenie starego kodu. Obecna zielona wersja jest zachowana. Generator nie przywraca paska podglądu ani wycofanych podstron. 24 testy przechodzą, w tym zgodność sekcji i odnośników drugiej publikacji. Odbiór wizualny pozostaje niezweryfikowany.
+
+Kontrola mobilna 10.12.2026: rozwinięte menu ma ograniczoną wysokość widocznego ekranu i własne przewijanie, z rezerwą na dolny pasek telefonu. Lista języków rozwija się wewnątrz menu. Odnośniki menu, suwak oraz zamknięcie galerii mają obszar dotykowy minimum 44 px; etykieta opłaty członkowskiej również ma większy obszar. 24 testy przechodzą. Brak działającego podglądu nadal uniemożliwia ocenę obrazu na rzeczywistych szerokościach i potwierdzenie braku błędów układu. Zmiany obejmują obie palety.

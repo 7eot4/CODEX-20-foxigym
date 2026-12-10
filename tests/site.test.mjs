@@ -72,7 +72,9 @@ test('access guide handles all steps, boundaries, full view and print restoratio
 test('mobile menu exposes state, closes on link and Escape', () => {
   const w = setup(), d = w.document, menu = d.querySelector('.menu-toggle');
   assert.equal(menu.hidden, false); menu.click(); assert.equal(menu.getAttribute('aria-expanded'), 'true');
+  assert.ok(d.querySelector('.site-header').classList.contains('menu-open'));
   d.querySelector('#navigation a').click(); assert.equal(menu.getAttribute('aria-expanded'), 'false');
+  assert.equal(d.querySelector('.site-header').classList.contains('menu-open'), false);
   menu.click(); menu.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   assert.equal(menu.getAttribute('aria-expanded'), 'false'); assert.equal(d.activeElement, menu);
   w.happyDOM.abort();

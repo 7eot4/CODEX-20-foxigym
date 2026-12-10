@@ -44,6 +44,7 @@ menu.hidden = false;
 header.classList.add('has-menu');
 function closeMenu() {
   menu.setAttribute('aria-expanded', 'false');
+  header.classList.remove('menu-open');
   navigation.classList.remove('is-open');
   if (languagePicker) languagePicker.open = false;
 }
@@ -51,6 +52,7 @@ menu.addEventListener('click', () => {
   const open = menu.getAttribute('aria-expanded') !== 'true';
   if (!open) { closeMenu(); return; }
   menu.setAttribute('aria-expanded', String(open)); navigation.classList.toggle('is-open', open);
+  header.classList.toggle('menu-open', open);
 });
 navigation.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
 header.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { closeMenu(); menu.focus(); } });
