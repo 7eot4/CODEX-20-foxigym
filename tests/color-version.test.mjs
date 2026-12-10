@@ -7,7 +7,7 @@ import { generateColorVersion } from '../build-color-version.mjs';
 test('colour preview preserves the complete scrolling site in three languages with independent styling', () => {
   const source = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const output = generateColorVersion(source, readFileSync(new URL('../style.css', import.meta.url), 'utf8'));
-  assert.equal(Object.keys(output).length, 4);
+  assert.equal(Object.keys(output).length, 6);
   assert.match(output['style.css'], /--accent: #d9fa49/);
   assert.match(output['style.css'], /--bg: #171918/);
   assert.match(output['style.css'], /url\('\.\.\/fonts.css'\)/);
@@ -18,6 +18,9 @@ test('colour preview preserves the complete scrolling site in three languages wi
     assert.equal(d.querySelectorAll('.team-card').length, 4);
     assert.equal(d.querySelectorAll('[data-schedule-day]').length, 5);
     assert.equal(d.querySelector('link[rel=stylesheet]').getAttribute('href'), 'style.css');
+    assert.equal(d.querySelector('.brand-mark img').getAttribute('src'), 'logo-lime.svg');
+    assert.equal(d.querySelector('.original-brand img').getAttribute('src'), 'logo-lime.svg');
+    assert.equal(d.querySelector('link[rel=icon]').getAttribute('href'), 'favicon-lime.svg');
     for (const node of d.querySelectorAll('[href],[src]')) {
       for (const attr of ['href', 'src']) {
         const ref = node.getAttribute(attr); if (!ref || /^(https?:|tel:|mailto:|data:)/.test(ref)) continue;

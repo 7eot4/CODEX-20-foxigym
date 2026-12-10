@@ -17,6 +17,11 @@ const colors = {
 
 export function generateColorVersion(source, css) {
   const pages = generatePages(source), output = {};
+  const logo = readFileSync(new URL('./assets/facebook-profile.jpg', import.meta.url)).toString('base64');
+  // Map the original green to lime; equal RGB channels (white lettering) stay equal.
+  output['logo-lime.svg'] = `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="900" viewBox="0 0 720 900"><defs><filter id="lime" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-.272727 1.272727 0 0 0 -.522727 1.522727 0 0 0 -.022727 .022727 1 0 0 0 1.7 0 0 -.08"/></filter></defs><image width="720" height="900" href="data:image/jpeg;base64,${logo}" filter="url(#lime)"/></svg>\n`;
+  output['favicon-lime.svg'] = readFileSync(new URL('./assets/favicon-person.svg', import.meta.url), 'utf8')
+    .replace('0 0 0 0 .192 0 0 0 0 .710 0 0 0 0 .275', '0 0 0 0 .85098 0 0 0 0 .980392 0 0 0 0 .286275');
   for (const [file, html] of Object.entries(pages)) {
     const w = new Window(), d = w.document; d.write(html);
     for (const node of d.querySelectorAll('[src],[href]')) {
@@ -25,6 +30,8 @@ export function generateColorVersion(source, css) {
         if (value && (value.startsWith('assets/') || ['app.js', 'raport.html'].includes(value))) node.setAttribute(attr, '../' + value);
       }
     }
+    d.querySelectorAll('.brand-mark img,.original-brand img').forEach(img => { img.src = 'logo-lime.svg'; });
+    d.querySelector('link[rel="icon"]').href = 'favicon-lime.svg';
     d.querySelector('link[rel="canonical"]').href = 'https://7eot4.github.io/CODEX-20-foxigym/wersja-pierwotna/' + file;
     d.querySelectorAll('link[rel="alternate"]').forEach(link => {
       link.href = 'https://7eot4.github.io/CODEX-20-foxigym/wersja-pierwotna/' + { pl: 'index.html', en: 'en.html', uk: 'uk.html' }[link.hreflang];
