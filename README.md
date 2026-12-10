@@ -91,3 +91,9 @@ Dziewięć testów: progi kalkulatora i naliczenie opłaty, aktualizacje widoku,
 Przed użyciem jako oficjalnej strony: potwierdzić aktualny dostęp 24/7, procedurę, godziny recepcji i cennik, dostarczyć aktualne zdjęcia czytników, wykonać odbiór wizualny i podłączyć zatwierdzony system sprzedaży/rezerwacji.
 
 Przyciski telefonu: pięć wyraźnych odnośników połączenia w skrócie informacji, instrukcji wejścia, grafiku, FAQ i kontakcie. Etykiety PL/EN/UK oraz dekoracyjna ikona słuchawki; numery +48 pozostają czytelne w kontakcie. Użyto natywnego tel:, bez dodatkowego skryptu i bez automatycznego inicjowania rozmowy.
+
+## Druga publikacja: początkowe kolory, układ przewijany
+
+Adres: https://7eot4.github.io/CODEX-20-foxigym/wersja-pierwotna/
+
+`build-color-version.mjs` generuje PL/EN/UK i oddzielny arkusz kolorów ze wspólnej aktualnej treści. Kolory pochodzą z pierwszego commitu projektu `c0f15c6`: limonka #D9FA49, grafit #171918, panele #222522. Nie jest to kopia starego serwisu klubu ani przywrócenie starego kodu. Obecna zielona wersja jest zachowana. Generator nie przywraca paska podglądu ani wycofanych podstron. 24 testy przechodzą, w tym zgodność sekcji i odnośników drugiej publikacji. Odbiór wizualny pozostaje niezweryfikowany.
