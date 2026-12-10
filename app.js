@@ -69,8 +69,10 @@ function updateCalculator() {
   document.querySelector('#per-visit').textContent = text.perVisit(money(result.perVisit), count);
   document.querySelectorAll('[data-plan]').forEach(card => card.classList.toggle('is-recommended', card.dataset.plan === result.id));
 }
-document.querySelector('.calculator').hidden = false;
-visits.addEventListener('input', updateCalculator); membership.addEventListener('change', updateCalculator); updateCalculator();
+if (visits && membership) {
+  document.querySelector('.calculator').hidden = false;
+  visits.addEventListener('input', updateCalculator); membership.addEventListener('change', updateCalculator); updateCalculator();
+}
 
 const steps = [...document.querySelectorAll('.access-step')];
 const previous = document.querySelector('#previous-step'), next = document.querySelector('#next-step'), showAll = document.querySelector('#show-all-steps');
@@ -82,6 +84,7 @@ function updateSteps() {
   showAll.textContent = expanded ? text.collapse : text.expand;
 }
 const stepControls = document.querySelector('.step-controls');
+if (steps.length) {
 document.querySelector('.access-steps').prepend(stepControls);
 stepControls.hidden = false;
 previous.addEventListener('click', () => { currentStep = Math.max(0, currentStep - 1); updateSteps(); });
@@ -89,6 +92,7 @@ next.addEventListener('click', () => { currentStep = Math.min(steps.length - 1, 
 showAll.addEventListener('click', () => { expanded = !expanded; updateSteps(); }); updateSteps();
 window.addEventListener('beforeprint', () => { steps.forEach(step => { step.hidden = false; }); });
 window.addEventListener('afterprint', updateSteps);
+}
 
 const gallery = [...document.querySelectorAll('[data-gallery]')], dialog = document.querySelector('#gallery-dialog');
 let imageIndex = 0, opener = null;
@@ -100,7 +104,7 @@ function renderImage() {
   document.querySelector('#gallery-counter').textContent = `${imageIndex + 1} / ${gallery.length}`;
 }
 function changeImage(direction) { imageIndex = (imageIndex + direction + gallery.length) % gallery.length; renderImage(); }
-if (typeof dialog.showModal === 'function') {
+if (gallery.length && typeof dialog?.showModal === 'function') {
   gallery.forEach((item, index) => item.addEventListener('click', event => { event.preventDefault(); opener = item; imageIndex = index; renderImage(); dialog.showModal(); document.body.classList.add('modal-open'); }));
   document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
   document.querySelector('#gallery-previous').addEventListener('click', () => changeImage(-1));
@@ -111,7 +115,7 @@ if (typeof dialog.showModal === 'function') {
 }
 
 const copy = document.querySelector('#copy-address');
-if (navigator.clipboard && window.isSecureContext) {
+if (copy && navigator.clipboard && window.isSecureContext) {
   copy.hidden = false;
   copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText('FoxiGym, ul. Starowiejska 2n, 34-730 Mszana Dolna, Galeria Echo Centrum'); document.querySelector('#copy-status').textContent = text.copied; }

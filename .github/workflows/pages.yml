@@ -33,6 +33,7 @@ jobs:
           mkdir _site
           cp index.html en.html uk.html raport.html style.css fonts.css app.js pricing.mjs language.mjs _site/
           cp -r assets _site/
+          cp -r podstrony _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

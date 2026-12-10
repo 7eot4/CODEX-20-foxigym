@@ -91,3 +91,9 @@ Dziewięć testów: progi kalkulatora i naliczenie opłaty, aktualizacje widoku,
 Przed użyciem jako oficjalnej strony: potwierdzić aktualny dostęp 24/7, procedurę, godziny recepcji i cennik, dostarczyć aktualne zdjęcia czytników, wykonać odbiór wizualny i podłączyć zatwierdzony system sprzedaży/rezerwacji.
 
 Przyciski telefonu: pięć wyraźnych odnośników połączenia w skrócie informacji, instrukcji wejścia, grafiku, FAQ i kontakcie. Etykiety PL/EN/UK oraz dekoracyjna ikona słuchawki; numery +48 pozostają czytelne w kontakcie. Użyto natywnego tel:, bez dodatkowego skryptu i bez automatycznego inicjowania rozmowy.
+
+## Druga wersja: osobne podstrony
+
+Adres publikacji: https://7eot4.github.io/CODEX-20-foxigym/podstrony/
+
+`npm run build` generuje wersje językowe oraz 30 plików w `podstrony/` (strona główna i dziewięć sekcji w PL/EN/UK). Źródłem treści nadal jest `index.html` i `translations.mjs`; `build-multipage.mjs` rozdziela sekcje, przepisuje odnośniki i wskazuje bieżącą stronę w menu. Katalog wynikowy jest ignorowany przez Git, generowany i publikowany przez Actions. Wspólny `app.js` uruchamia tylko interakcje obecne na danej podstronie. 24 testy obejmują też wszystkie 30 stron, ich odnośniki i inicjalizację interakcji. Ocena wizualna pozostaje niezweryfikowana z powodu niedostępności przeglądarki.

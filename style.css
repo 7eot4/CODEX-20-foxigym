@@ -40,6 +40,10 @@ p { margin-bottom: 20px; }
 .skip:focus { top: 12px; }
 .wrap { width: min(1260px,100%); margin-inline: auto; padding-inline: 44px; }
 .section { padding-block: 88px; }
+.multipage .page-title { margin: 0; font-size: clamp(42px,4.7vw,66px); line-height: 1.06; letter-spacing: -1.2px; }
+.multipage #navigation { gap: 4px 16px; }
+.multipage #navigation a { font-size: 13px; }
+.multipage main { min-height: 60vh; }
 .eyebrow { display: block; margin-bottom: 18px; color: var(--accent); font-size: 12px; font-weight: 800; line-height: 1.6; letter-spacing: 1.6px; }
 .fine { color: var(--muted); font-size: 14px; line-height: 1.7; }
 .subtle { color: #a1aaa4; }
@@ -328,6 +332,8 @@ html[lang=uk] .price { font-size: 46px; }
   .first-visit h3 { font-size: 34px; }
 }
 @media (max-width:600px) {
+  .multipage .page-title { font-size: 45px; }
+  html[lang=uk] .multipage .page-title { font-size: 34px; }
   html { scroll-padding-top: 86px; }
   .wrap { padding-inline: 22px; }
   .language-picker summary { gap: 7px; padding-inline: 6px; font-size: 12px; }
